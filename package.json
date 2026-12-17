@@ -12,18 +12,11 @@
     "matrix": "pwsh -NoProfile -File scripts/generate-matrix.ps1"
   },
   "dependencies": {
-    "powerbi-visuals-api": "^5.11.0",
-    "powerbi-visuals-utils-dataviewutils": "^6.1.0",
-    "powerbi-visuals-utils-formattingutils": "^6.1.1",
-    "powerbi-visuals-utils-interactivityutils": "^6.1.0",
-    "powerbi-visuals-utils-tooltiputils": "^6.0.4"
+    "powerbi-visuals-api": "^5.11.0"
   },
   "devDependencies": {
-    "@types/d3": "^7.4.3",
-    "@types/jest": "^29.5.14",
     "@typescript-eslint/eslint-plugin": "^8.20.0",
     "@typescript-eslint/parser": "^8.20.0",
-    "d3": "^7.9.0",
     "eslint": "^9.17.0",
     "powerbi-visuals-tools": "^6.0.3",
     "typescript": "^5.7.2",
