@@ -21,3 +21,8 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build -- --verbose
+      - uses: actions/upload-artifact@v4
+        with:
+          name: powerbi-visual-package
+          path: "*.pbiviz"
+          if-no-files-found: error

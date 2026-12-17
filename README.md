@@ -28,7 +28,8 @@ npm start
 
 The GitHub Actions workflow runs tests, TypeScript checking, and packaging on
 GitHub-hosted runners. It does not install Node.js on your computer. Merge or
-push to `main` to see the run under the repository's **Actions** tab.
+push to `main` to see the run under the repository's **Actions** tab. After a
+successful run, download the `.pbiviz` package from its **Artifacts** section.
 
 Requirements:
 
