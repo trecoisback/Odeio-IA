@@ -24,5 +24,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: powerbi-visual-package
-          path: "*.pbiviz"
+          path: "**/*.pbiviz"
           if-no-files-found: error

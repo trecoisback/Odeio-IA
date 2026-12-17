@@ -9,7 +9,7 @@
     "noUncheckedIndexedAccess": true,
     "esModuleInterop": true,
     "sourceMap": true,
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist",
     "types": ["powerbi-visuals-api"]
   },

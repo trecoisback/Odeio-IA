@@ -17,7 +17,10 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
   private points: DataPoint[] = [];
   private readonly selectionHandler: (event: MouseEvent) => void;
 
-  constructor(options: powerbi.extensibility.visual.VisualConstructorOptions) {
+  constructor(options?: powerbi.extensibility.visual.VisualConstructorOptions) {
+    if (!options) {
+      throw new Error("Power BI visual constructor options are required.");
+    }
     this.host = options.host;
     this.selectionManager = this.host.createSelectionManager();
     this.root = options.element;
