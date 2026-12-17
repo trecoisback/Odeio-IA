@@ -23,7 +23,8 @@ export function layoutTreemap<T extends { value: number }>(
   ): void => {
     if (!group.length || rectWidth <= 0 || rectHeight <= 0) return;
     if (group.length === 1) {
-      result.push({ item: group[0], x, y, width: rectWidth, height: rectHeight });
+      const item = group[0];
+      if (item) result.push({ item, x, y, width: rectWidth, height: rectHeight });
       return;
     }
 
@@ -32,7 +33,7 @@ export function layoutTreemap<T extends { value: number }>(
     let splitIndex = 1;
     let bestDifference = Number.POSITIVE_INFINITY;
     for (let index = 1; index < group.length; index += 1) {
-      accumulated += group[index - 1].value;
+      accumulated += group[index - 1]?.value ?? 0;
       const difference = Math.abs(total / 2 - accumulated);
       if (difference < bestDifference) {
         bestDifference = difference;

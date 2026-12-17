@@ -43,12 +43,20 @@ export class LineAreaVisual extends SvgVisual {
     let negativeBases = categories.map(() => 0);
     series.forEach((name, seriesIndex) => {
       const values = categories.map(category => stackedValues.get(category)?.get(name) ?? 0);
-      const lowerValues = values.map((value, index) => value >= 0
-        ? (isStacked ? positiveBases[index] ?? 0 : 0)
-        : (isStacked ? (negativeBases[index] ?? 0) + value : value));
-      const upperValues = values.map((value, index) => value >= 0
-        ? (isStacked ? (positiveBases[index] ?? 0) + value : value)
-        : (isStacked ? (negativeBases[index] ?? 0) : 0));
+      const lowerValues: number[] = values.map((value, index) => {
+        const positiveBase = positiveBases[index] ?? 0;
+        const negativeBase = negativeBases[index] ?? 0;
+        return value >= 0
+          ? (isStacked ? positiveBase : 0)
+          : (isStacked ? negativeBase + value : value);
+      });
+      const upperValues: number[] = values.map((value, index) => {
+        const positiveBase = positiveBases[index] ?? 0;
+        const negativeBase = negativeBases[index] ?? 0;
+        return value >= 0
+          ? (isStacked ? positiveBase + value : value)
+          : (isStacked ? negativeBase : 0);
+      });
       const upperPath = upperValues.map((value, index) => {
         const x = margin.left + index / Math.max(categories.length - 1, 1) * plotWidth;
         const y = margin.top + (max - value) / domain * plotHeight;
