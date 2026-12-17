@@ -109,9 +109,8 @@
     }
   },
   "suppressDefaultTitle": false,
+  "supportsSelection": true,
   "supportsHighlight": true,
   "supportsKeyboardFocus": true,
-  "supportsLandingPage": true,
-  "supportsMultiVisualHighlight": true,
-  "supportsSynchronizingFilterState": true
+  "supportsLandingPage": true
 }
