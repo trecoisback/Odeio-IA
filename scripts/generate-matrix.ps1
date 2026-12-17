@@ -11,7 +11,7 @@ $Counts = $Rows | Group-Object Status | Sort-Object Name
 $Output = @(
   "# Generated parity summary",
   "",
-  "Source: $Matrix",
+  "Source: docs/parity-matrix.csv",
   ""
 ) 
 $Output += $Counts | ForEach-Object { "- $($_.Name): $($_.Count)" }
