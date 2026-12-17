@@ -94,7 +94,30 @@ export class LineAreaVisual extends SvgVisual {
           ? appendGradient(svg, settings.gradient, seriesIndex)
           : `hsl(${210 + seriesIndex * 38} 55% 45%)`);
         line.setAttribute("stroke-width", "2");
-        line.setAttribute("data-index", String(points.findIndex(point => point.series === name)));
+        categories.forEach((category, categoryIndex) => {
+          const pointIndex = points.findIndex(point =>
+            point.series === name && point.category === category
+          );
+          if (pointIndex < 0) return;
+          const marker = this.getNode<SVGCircleElement>(
+            svg,
+            "circle",
+            JSON.stringify(["line-marker", name, category]),
+            categoryIndex
+          );
+          marker.setAttribute("cx", String(
+            margin.left + categoryIndex / Math.max(categories.length - 1, 1) * plotWidth
+          ));
+          marker.setAttribute("cy", String(
+            margin.top + (max - (values[categoryIndex] ?? 0)) / domain * plotHeight
+          ));
+          marker.setAttribute("r", "3");
+          marker.setAttribute("fill", settings.gradient.enabled
+            ? appendGradient(svg, settings.gradient, seriesIndex)
+            : `hsl(${210 + seriesIndex * 38} 55% 45%)`);
+          marker.setAttribute("data-index", String(pointIndex));
+          marker.setAttribute("aria-label", `${category}, ${name}: ${values[categoryIndex] ?? 0}`);
+        });
       }
       if (isStacked) {
         positiveBases = values.map((value, index) => value >= 0

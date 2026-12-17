@@ -28,6 +28,7 @@ Stacked charts,Negative values,Data mapping,Separate positive/negative normaliza
 Stacked charts,100% normalization,Data mapping,Implemented per category,No,Automated normalization test,Não analisado
 Area charts,Stacked series,Data mapping,Implemented cumulative areas,No,No,Não analisado
 Area charts,100% normalization,Data mapping,Implemented per category,No,Automated normalization test,Não analisado
+Line charts,Point markers,Data mapping,Implemented with per-point selection IDs,No,Power BI Desktop selection test,Pendente
 Treemap,Value-proportional area,Data mapping,Implemented binary area partition,Animated reposition,Area conservation test,Implementado
 X axis,Show,X axis,Pending,No,No,Pendente
 X axis,Type,X axis,Pending,No,No,Pendente
