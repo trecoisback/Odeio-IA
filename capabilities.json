@@ -44,7 +44,10 @@
             { "displayName": "Card", "value": "card" },
             { "displayName": "Multi-row card", "value": "multiCard" },
             { "displayName": "KPI", "value": "kpi" },
-            { "displayName": "Line and column", "value": "combo" }
+            { "displayName": "Line and column", "value": "combo" },
+            { "displayName": "Ribbon chart", "value": "ribbon" },
+            { "displayName": "Table", "value": "table" },
+            { "displayName": "Matrix", "value": "matrix" }
           ] }
         }
       }

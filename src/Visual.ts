@@ -9,6 +9,8 @@ import { TreemapVisual } from "./visuals/TreemapVisual";
 import { SvgVisual } from "./visuals/SvgVisual";
 import { SummaryVisual } from "./visuals/SummaryVisual";
 import { ComboVisual } from "./visuals/ComboVisual";
+import { RibbonVisual } from "./visuals/RibbonVisual";
+import { TableMatrixVisual } from "./visuals/TableMatrixVisual";
 
 export class Visual implements powerbi.extensibility.visual.IVisual {
   private readonly host: powerbi.extensibility.visual.IVisualHost;
@@ -85,6 +87,11 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
         return new SummaryVisual();
       case "combo":
         return new ComboVisual();
+      case "ribbon":
+        return new RibbonVisual();
+      case "table":
+      case "matrix":
+        return new TableMatrixVisual();
       default:
         return new BarAndColumnVisual();
     }
@@ -120,7 +127,12 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
 
   private renderLegend(width: number, height: number): void {
     const previous = this.svg.querySelector('[data-decoration="legend"]');
-    if (!this.settings.legend.show) {
+    const supported = [
+      "clusteredBar", "clusteredColumn", "stackedBar", "stackedColumn",
+      "stackedBar100", "stackedColumn100", "line", "area", "stackedArea",
+      "stackedArea100", "pie", "donut", "scatter", "bubble", "treemap", "combo", "ribbon"
+    ].includes(this.settings.visualType);
+    if (!this.settings.legend.show || !supported) {
       previous?.remove();
       return;
     }

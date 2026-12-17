@@ -18,7 +18,7 @@ tested in Power BI Desktop.
 | 100% stacked area | Basic | Implemented (untested) | LineAreaVisual |
 | Line and stacked column | Combo | Implemented (untested) | ComboVisual; last series is line |
 | Line and clustered column | Combo | Implemented (untested) | ComboVisual; last series is line |
-| Ribbon chart | Other | Pending | rank and ribbon geometry |
+| Ribbon chart | Other | Implemented (untested) | RibbonVisual; category ranks |
 | Waterfall | Other | Implemented (untested) | SummaryVisual; sequential deltas, no subtotal roles yet |
 | Funnel | Other | Implemented (untested) | SummaryVisual; categories sorted by value |
 | Scatter | Basic | Implemented (untested) | CircleVisual; one measure maps to vertical position |
@@ -35,8 +35,8 @@ tested in Power BI Desktop.
 | Card | Other | Implemented (untested) | SummaryVisual; one value and category |
 | Multi-row card | Other | Implemented (untested) | SummaryVisual; responsive value grid |
 | KPI | Other | Partial (untested) | SummaryVisual; value tiles, target/trend roles pending |
-| Table | Table | Pending | virtualization and conditional formatting |
-| Matrix | Table | Pending | hierarchy, totals and drill |
+| Table | Table | Partial (untested) | TableMatrixVisual; category/series/value; virtualization pending |
+| Matrix | Table | Partial (untested) | TableMatrixVisual; category by series; hierarchy/totals pending |
 | Slicer | Filter | Pending | dedicated filter state |
 | Key influencers | AI | Host-only | proprietary analysis service/API |
 | Decomposition tree | AI | Host-only | proprietary analysis and host behavior |

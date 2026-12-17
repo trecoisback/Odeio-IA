@@ -4,6 +4,7 @@ import { getGradientId } from "../src/core/gradient";
 import { buildStackedValues } from "../src/core/stackedData";
 import { layoutTreemap } from "../src/core/treemapLayout";
 import { clampGaugeValue, layoutFunnel, layoutWaterfall } from "../src/core/otherLayouts";
+import { layoutRibbon } from "../src/core/ribbonLayout";
 
 describe("shared visual primitives", () => {
   it("uses a distinct easing for expand and sequential animation", () => {
@@ -108,5 +109,17 @@ describe("shared visual primitives", () => {
     expect(clampGaugeValue(120, 0, 100)).toBe(100);
     expect(clampGaugeValue(-10, 0, 100)).toBe(0);
     expect(clampGaugeValue(12, 10, 5)).toBe(12);
+  });
+
+  it("ranks ribbon series separately for each category", () => {
+    const points = [
+      { category: "A", series: "North", value: 8 },
+      { category: "A", series: "South", value: 3 },
+      { category: "B", series: "North", value: 2 },
+      { category: "B", series: "South", value: 7 }
+    ];
+    const layout = layoutRibbon(points, ["A", "B"], ["North", "South"], 10, 40);
+    expect(layout.find(item => item.category === "A" && item.series === "North")?.rank).toBe(0);
+    expect(layout.find(item => item.category === "B" && item.series === "South")?.rank).toBe(0);
   });
 });

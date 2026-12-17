@@ -22,7 +22,10 @@ export type VisualType =
   | "card"
   | "multiCard"
   | "kpi"
-  | "combo";
+  | "combo"
+  | "ribbon"
+  | "table"
+  | "matrix";
 
 export interface DataPoint {
   category: string;

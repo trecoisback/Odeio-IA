@@ -10,6 +10,8 @@
 - Funnel order and proportional widths
 - Waterfall cumulative positive and negative changes
 - Gauge range clamping
+- Ribbon rank ordering by category
+- Table/matrix response to missing cells and reduced viewport
 - Animation configuration and stagger
 - Stable element identity during updates
 - Catalog and matrix existence

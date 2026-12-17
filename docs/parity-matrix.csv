@@ -38,6 +38,12 @@ Multi-row card,Value grid,Data mapping,Implemented responsive grid,Animated card
 KPI,Target and trend,Data mapping,Pending target/trend data roles,No,No,Pendente
 Combo chart,Column and line series,Data mapping,Implemented columns plus final line series,Shared category labels,Power BI Desktop test,Pendente
 Bubble,Value-sized points,Data mapping,Implemented radius scaled by measure,No,Power BI Desktop test,Pendente
+Ribbon,Rank per category,Data mapping,Implemented per-category rank layout,Animated rank movement,Ribbon rank unit test,Implementado
+Ribbon,Series continuity,Rendering,Implemented ribbon polygons,Color by series,Power BI Desktop test,Pendente
+Table,Category/series/value columns,Data mapping,Implemented basic table renderer,Responsive row rendering,Power BI Desktop test,Pendente
+Table,Virtualization,Performance,Pending,No,Large data test,Pendente
+Matrix,Category by series cells,Data mapping,Implemented basic cross-tab renderer,Animated row/column update,Power BI Desktop test,Pendente
+Matrix,Hierarchy/subtotals/totals,Data mapping,Pending,No,No,Pendente
 X axis,Show,X axis,Pending,No,No,Pendente
 X axis,Type,X axis,Pending,No,No,Pendente
 X axis,Display units,X axis,Pending,No,No,Pendente
