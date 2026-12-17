@@ -13,5 +13,6 @@
     "outDir": "dist",
     "types": ["powerbi-visuals-api"]
   },
+  "files": ["src/Visual.ts"],
   "include": ["src/**/*.ts"]
 }
