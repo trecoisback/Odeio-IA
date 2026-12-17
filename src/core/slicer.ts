@@ -1,4 +1,4 @@
-import { BasicFilter, IBasicFilter, IFilter, IFilterColumnTarget } from "powerbi-models";
+import { BasicFilter, IBasicFilter, IFilterColumnTarget } from "powerbi-models";
 import powerbi from "powerbi-visuals-api";
 
 export type SlicerValue = string | number | boolean;
@@ -29,9 +29,7 @@ export function getSlicerItems(
   if (!values) return [];
   return values.flatMap((rawValue) => {
     const value = rawValue instanceof Date ? rawValue.toISOString() : rawValue;
-    if (typeof value !== "string" && typeof value !== "number" && typeof value !== "boolean") {
-      return [];
-    }
+    if (!isSlicerValue(value)) return [];
     return [{
       key: JSON.stringify([typeof value, value]),
       label: rawValue instanceof Date ? rawValue.toLocaleDateString() : String(value),
@@ -41,35 +39,57 @@ export function getSlicerItems(
 }
 
 export function getSlicerSelection(
-  filters: IFilter[] | undefined,
+  filters: readonly unknown[] | undefined,
   target: IFilterColumnTarget | undefined
 ): Set<string> {
   const selected = new Set<string>();
   if (!target) return selected;
 
   for (const filter of filters ?? []) {
-    if (!("operator" in filter) || filter.operator !== "In") continue;
-    if (!("values" in filter) || !Array.isArray(filter.values)) continue;
-    const filterTarget = filter.target;
-    if (
-      !filterTarget
-      || Array.isArray(filterTarget)
-      || typeof filterTarget !== "object"
-      || !("table" in filterTarget)
-      || !("column" in filterTarget)
-      || filterTarget.table !== target.table
-      || filterTarget.column !== target.column
-    ) {
-      continue;
-    }
-
-    filter.values.forEach(value => {
+    if (!isBasicFilterForTarget(filter, target)) continue;
+    filter.values.forEach((value: unknown) => {
       if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
         selected.add(JSON.stringify([typeof value, value]));
       }
     });
   }
   return selected;
+}
+
+function isBasicFilterForTarget(
+  filter: unknown,
+  target: IFilterColumnTarget
+): filter is IBasicFilter {
+  if (!filter || typeof filter !== "object") return false;
+  if (
+    !("$schema" in filter)
+    || typeof filter.$schema !== "string"
+    || !("filterType" in filter)
+    || typeof filter.filterType !== "number"
+    || !("operator" in filter)
+    || filter.operator !== "In"
+    || !("values" in filter)
+    || !Array.isArray(filter.values)
+    || !filter.values.every(isSlicerValue)
+    || !("target" in filter)
+  ) {
+    return false;
+  }
+
+  const filterTarget = filter.target;
+  return Boolean(
+    filterTarget
+    && !Array.isArray(filterTarget)
+    && typeof filterTarget === "object"
+    && "table" in filterTarget
+    && "column" in filterTarget
+    && filterTarget.table === target.table
+    && filterTarget.column === target.column
+  );
+}
+
+function isSlicerValue(value: unknown): value is SlicerValue {
+  return typeof value === "string" || typeof value === "number" || typeof value === "boolean";
 }
 
 export function createSlicerFilter(
