@@ -13,11 +13,11 @@ describe("shared visual primitives", () => {
   it("includes stagger only when animation is enabled", () => {
     expect(transitionStyle({
       enabled: true, mode: "sequential", duration: 700,
-      delay: 20, stagger: 50, loop: false
+      delay: 20, stagger: 50
     }, 2)).toContain("120ms");
     expect(transitionStyle({
       enabled: false, mode: "fade", duration: 700,
-      delay: 20, stagger: 50, loop: false
+      delay: 20, stagger: 50
     }, 2)).toBe("");
   });
 

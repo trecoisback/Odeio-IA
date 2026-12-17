@@ -104,8 +104,7 @@
         ] } },
         "duration": { "displayName": "Duration (ms)", "type": { "numeric": true } },
         "delay": { "displayName": "Delay (ms)", "type": { "numeric": true } },
-        "stagger": { "displayName": "Element interval (ms)", "type": { "numeric": true } },
-        "loop": { "displayName": "Loop", "type": { "bool": true } }
+        "stagger": { "displayName": "Element interval (ms)", "type": { "numeric": true } }
       }
     }
   },

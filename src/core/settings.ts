@@ -49,8 +49,7 @@ export function readSettings(dataView?: powerbi.DataView): VisualSettings {
       mode: getValue(objects, "animation", "mode", "grow"),
       duration: getValue(objects, "animation", "duration", 600),
       delay: getValue(objects, "animation", "delay", 0),
-      stagger: getValue(objects, "animation", "stagger", 60),
-      loop: getValue(objects, "animation", "loop", false)
+      stagger: getValue(objects, "animation", "stagger", 60)
     }
   };
 }

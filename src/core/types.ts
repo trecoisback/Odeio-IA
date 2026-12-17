@@ -38,7 +38,6 @@ export interface AnimationSettings {
   duration: number;
   delay: number;
   stagger: number;
-  loop: boolean;
 }
 
 export interface VisualSettings {

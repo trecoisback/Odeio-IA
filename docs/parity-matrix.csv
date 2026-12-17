@@ -58,7 +58,7 @@ Sort,Category sort,Interactivity,Pending,Animated reorder,No,Pendente
 Animation,Duration,Animation,Implemented setting,No,No,Não analisado
 Animation,Delay,Animation,Implemented setting,No,No,Não analisado
 Animation,Stagger,Animation,Implemented setting,No,No,Não analisado
-Animation,Loop,Animation,Implemented setting,No,No,Não analisado
+Animation,Loop,Animation,Not exposed until implemented,No,No,Pendente
 Animation,Fade,Animation,Registered mode,No,No,Pendente
 Animation,Growth,Animation,Registered mode,No,No,Pendente
 Animation,Sequential,Animation,Registered mode,No,No,Pendente
