@@ -50,6 +50,10 @@ export function readSettings(dataView?: powerbi.DataView): VisualSettings {
       duration: getValue(objects, "animation", "duration", 600),
       delay: getValue(objects, "animation", "delay", 0),
       stagger: getValue(objects, "animation", "stagger", 60)
+    },
+    gauge: {
+      minimum: getValue(objects, "gauge", "minimum", 0),
+      maximum: getValue(objects, "gauge", "maximum", 100)
     }
   };
 }

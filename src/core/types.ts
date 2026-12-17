@@ -14,7 +14,15 @@ export type VisualType =
   | "pie"
   | "donut"
   | "scatter"
-  | "treemap";
+  | "bubble"
+  | "treemap"
+  | "funnel"
+  | "waterfall"
+  | "gauge"
+  | "card"
+  | "multiCard"
+  | "kpi"
+  | "combo";
 
 export interface DataPoint {
   category: string;
@@ -62,4 +70,8 @@ export interface VisualSettings {
   };
   gradient: GradientSettings;
   animation: AnimationSettings;
+  gauge: {
+    minimum: number;
+    maximum: number;
+  };
 }

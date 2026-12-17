@@ -7,6 +7,8 @@ import { LineAreaVisual } from "./visuals/LineAreaVisual";
 import { CircleVisual } from "./visuals/CircleVisual";
 import { TreemapVisual } from "./visuals/TreemapVisual";
 import { SvgVisual } from "./visuals/SvgVisual";
+import { SummaryVisual } from "./visuals/SummaryVisual";
+import { ComboVisual } from "./visuals/ComboVisual";
 
 export class Visual implements powerbi.extensibility.visual.IVisual {
   private readonly host: powerbi.extensibility.visual.IVisualHost;
@@ -70,9 +72,19 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
       case "pie":
       case "donut":
       case "scatter":
+      case "bubble":
         return new CircleVisual();
       case "treemap":
         return new TreemapVisual();
+      case "funnel":
+      case "waterfall":
+      case "gauge":
+      case "card":
+      case "multiCard":
+      case "kpi":
+        return new SummaryVisual();
+      case "combo":
+        return new ComboVisual();
       default:
         return new BarAndColumnVisual();
     }
@@ -119,7 +131,7 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
       : document.createElementNS(ns, "g");
     group.setAttribute("data-decoration", "legend");
     group.replaceChildren();
-    const usesCategories = ["pie", "donut", "treemap"].includes(this.settings.visualType);
+    const usesCategories = ["pie", "donut", "treemap", "bubble"].includes(this.settings.visualType);
     const labels = [...new Set(this.points.map(point =>
       usesCategories ? point.category : point.series
     ))];

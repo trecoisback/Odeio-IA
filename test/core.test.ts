@@ -3,6 +3,7 @@ import { easing, transitionStyle } from "../src/core/animation";
 import { getGradientId } from "../src/core/gradient";
 import { buildStackedValues } from "../src/core/stackedData";
 import { layoutTreemap } from "../src/core/treemapLayout";
+import { clampGaugeValue, layoutFunnel, layoutWaterfall } from "../src/core/otherLayouts";
 
 describe("shared visual primitives", () => {
   it("uses a distinct easing for expand and sequential animation", () => {
@@ -75,5 +76,37 @@ describe("shared visual primitives", () => {
     expect(areaForLargest).toBeCloseTo(3750, 5);
     expect(rectangles.reduce((sum, rect) => sum + rect.width * rect.height, 0)).toBeCloseTo(5000, 5);
     expect(rectangles.every(rect => rect.width > 0 && rect.height > 0)).toBe(true);
+  });
+
+  it("orders funnel stages by value and keeps each row within the requested viewport", () => {
+    const points = [
+      { category: "Small", series: "S", value: 2 },
+      { category: "Large", series: "S", value: 10 }
+    ];
+    const layout = layoutFunnel(points, 200, 80);
+
+    expect(layout[0]?.point.category).toBe("Large");
+    expect(layout[0]?.width).toBe(200);
+    expect(layout[1]?.width).toBe(40);
+    expect(layout[1]?.y).toBe(40);
+  });
+
+  it("calculates waterfall running totals including negative changes", () => {
+    const points = [
+      { category: "Start", series: "S", value: 10 },
+      { category: "Cost", series: "S", value: -3 },
+      { category: "Growth", series: "S", value: 5 }
+    ];
+    const layout = layoutWaterfall(points);
+
+    expect(layout.map(segment => segment.cumulative)).toEqual([10, 7, 12]);
+    expect(layout[1]?.start).toBe(10);
+    expect(layout[1]?.end).toBe(7);
+  });
+
+  it("clamps gauge values and tolerates invalid ranges", () => {
+    expect(clampGaugeValue(120, 0, 100)).toBe(100);
+    expect(clampGaugeValue(-10, 0, 100)).toBe(0);
+    expect(clampGaugeValue(12, 10, 5)).toBe(12);
   });
 });

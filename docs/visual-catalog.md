@@ -16,13 +16,13 @@ tested in Power BI Desktop.
 | Area | Basic | Implemented (untested) | LineAreaVisual |
 | Stacked area | Basic | Implemented (untested) | LineAreaVisual |
 | 100% stacked area | Basic | Implemented (untested) | LineAreaVisual |
-| Line and stacked column | Combo | Pending | separate layered scales |
-| Line and clustered column | Combo | Pending | separate layered scales |
+| Line and stacked column | Combo | Implemented (untested) | ComboVisual; last series is line |
+| Line and clustered column | Combo | Implemented (untested) | ComboVisual; last series is line |
 | Ribbon chart | Other | Pending | rank and ribbon geometry |
-| Waterfall | Other | Pending | cumulative segments and connectors |
-| Funnel | Other | Pending | tapered sequence |
-| Scatter | Basic | Implemented (untested) | CircleVisual |
-| Bubble | Basic | Pending | size field and legend |
+| Waterfall | Other | Implemented (untested) | SummaryVisual; sequential deltas, no subtotal roles yet |
+| Funnel | Other | Implemented (untested) | SummaryVisual; categories sorted by value |
+| Scatter | Basic | Implemented (untested) | CircleVisual; one measure maps to vertical position |
+| Bubble | Basic | Implemented (untested) | CircleVisual; value controls bubble area |
 | Pie | Basic | Implemented (untested) | CircleVisual |
 | Donut | Basic | Implemented (untested) | CircleVisual |
 | Treemap | Other | Implemented (untested) | TreemapVisual; binary area partition |
@@ -31,10 +31,10 @@ tested in Power BI Desktop.
 | Azure map | Map | Host-only | proprietary Microsoft/Azure service |
 | Shape map | Map | Technical limitation | custom TopoJSON packaging and host policy |
 | ArcGIS maps | Map | Host-only | ESRI/Premium service integration |
-| Gauge | Gauge | Pending | SVG arc and needle |
-| Card | Other | Pending | single-value layout |
-| Multi-row card | Other | Pending | card grid |
-| KPI | Other | Pending | indicator, trend, target |
+| Gauge | Gauge | Implemented (untested) | SummaryVisual; configured min/max and value arc |
+| Card | Other | Implemented (untested) | SummaryVisual; one value and category |
+| Multi-row card | Other | Implemented (untested) | SummaryVisual; responsive value grid |
+| KPI | Other | Partial (untested) | SummaryVisual; value tiles, target/trend roles pending |
 | Table | Table | Pending | virtualization and conditional formatting |
 | Matrix | Table | Pending | hierarchy, totals and drill |
 | Slicer | Filter | Pending | dedicated filter state |

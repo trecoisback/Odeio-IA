@@ -7,6 +7,9 @@
 - Solid and gradient paint generation
 - Positive and negative 100% stacked data normalization
 - Treemap area conservation and zero-value handling
+- Funnel order and proportional widths
+- Waterfall cumulative positive and negative changes
+- Gauge range clamping
 - Animation configuration and stagger
 - Stable element identity during updates
 - Catalog and matrix existence

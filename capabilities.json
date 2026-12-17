@@ -36,7 +36,15 @@
             { "displayName": "Pie", "value": "pie" },
             { "displayName": "Donut", "value": "donut" },
             { "displayName": "Scatter", "value": "scatter" },
-            { "displayName": "Treemap", "value": "treemap" }
+            { "displayName": "Bubble", "value": "bubble" },
+            { "displayName": "Treemap", "value": "treemap" },
+            { "displayName": "Funnel", "value": "funnel" },
+            { "displayName": "Waterfall", "value": "waterfall" },
+            { "displayName": "Gauge", "value": "gauge" },
+            { "displayName": "Card", "value": "card" },
+            { "displayName": "Multi-row card", "value": "multiCard" },
+            { "displayName": "KPI", "value": "kpi" },
+            { "displayName": "Line and column", "value": "combo" }
           ] }
         }
       }
@@ -105,6 +113,13 @@
         "duration": { "displayName": "Duration (ms)", "type": { "numeric": true } },
         "delay": { "displayName": "Delay (ms)", "type": { "numeric": true } },
         "stagger": { "displayName": "Element interval (ms)", "type": { "numeric": true } }
+      }
+    },
+    "gauge": {
+      "displayName": "Gauge",
+      "properties": {
+        "minimum": { "displayName": "Minimum", "type": { "numeric": true } },
+        "maximum": { "displayName": "Maximum", "type": { "numeric": true } }
       }
     }
   },

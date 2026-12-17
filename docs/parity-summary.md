@@ -2,6 +2,6 @@
 
 Source: docs/parity-matrix.csv
 
-- Implementado: 1
+- Implementado: 4
 - Não analisado: 23
-- Pendente: 39
+- Pendente: 44

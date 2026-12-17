@@ -11,7 +11,7 @@ export class CircleVisual extends SvgVisual {
     height: number
   ): void {
     if (!points.length) return;
-    if (settings.visualType === "scatter") {
+    if (settings.visualType === "scatter" || settings.visualType === "bubble") {
       const max = Math.max(...points.map(point => point.value), 1);
       points.forEach((point, index) => {
         const circle = this.getNode<SVGCircleElement>(
@@ -19,7 +19,9 @@ export class CircleVisual extends SvgVisual {
         );
         circle.setAttribute("cx", String(48 + (index / Math.max(points.length - 1, 1)) * (width - 64)));
         circle.setAttribute("cy", String(height - 36 - point.value / max * (height - 60)));
-        circle.setAttribute("r", "7");
+        circle.setAttribute("r", String(settings.visualType === "bubble"
+          ? 4 + Math.sqrt(Math.abs(point.value) / max) * 12
+          : 7));
         circle.setAttribute("fill", settings.gradient.enabled
           ? appendGradient(svg, settings.gradient, index)
           : `hsl(${210 + index * 22} 55% 55%)`);
@@ -29,12 +31,14 @@ export class CircleVisual extends SvgVisual {
       return;
     }
 
-    const total = points.reduce((sum, point) => sum + point.value, 0) || 1;
+    const slices = points.filter(point => point.value > 0);
+    if (!slices.length) return;
+    const total = slices.reduce((sum, point) => sum + point.value, 0);
     const cx = width / 2;
     const cy = height / 2;
     const radius = Math.min(width, height) * 0.38;
     let start = -Math.PI / 2;
-    points.forEach((point, index) => {
+    slices.forEach((point, index) => {
       const angle = point.value / total * Math.PI * 2;
       const end = start + angle;
       const x1 = cx + radius * Math.cos(start);
