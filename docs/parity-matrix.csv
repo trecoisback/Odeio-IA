@@ -44,6 +44,8 @@ Table,Category/series/value columns,Data mapping,Implemented basic table rendere
 Table,Virtualization,Performance,Pending,No,Large data test,Pendente
 Matrix,Category by series cells,Data mapping,Implemented basic cross-tab renderer,Animated row/column update,Power BI Desktop test,Pendente
 Matrix,Hierarchy/subtotals/totals,Data mapping,Pending,No,No,Pendente
+Slicer,Category selection,Filter,Implemented with BasicFilter API,Multi-select and clear,Power BI Desktop filter propagation test,Pendente
+Slicer,Filter state restore,Filter,Restored from jsonFilters,Page navigation,Bookmark and persisted filter test,Pendente
 X axis,Show,X axis,Pending,No,No,Pendente
 X axis,Type,X axis,Pending,No,No,Pendente
 X axis,Display units,X axis,Pending,No,No,Pendente

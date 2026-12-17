@@ -4,22 +4,34 @@
     { "displayName": "Series", "name": "series", "kind": "Grouping" },
     { "displayName": "Values", "name": "values", "kind": "Measure", "requiredTypes": [{ "numeric": true }] }
   ],
-  "dataViewMappings": [{
-    "categorical": {
-      "categories": { "for": { "in": "category" }, "dataReductionAlgorithm": { "top": { "count": 30000 } } },
-      "values": {
-        "group": {
-          "by": "series",
-          "select": [{ "for": { "in": "values" } }],
-          "dataReductionAlgorithm": { "top": { "count": 300 } }
+  "dataViewMappings": [
+    {
+      "categorical": {
+        "categories": { "for": { "in": "category" }, "dataReductionAlgorithm": { "top": { "count": 30000 } } },
+        "values": {
+          "group": {
+            "by": "series",
+            "select": [{ "for": { "in": "values" } }],
+            "dataReductionAlgorithm": { "top": { "count": 300 } }
+          }
+        }
+      }
+    },
+    {
+      "conditions": [{ "category": { "min": 1, "max": 1 } }],
+      "categorical": {
+        "categories": {
+          "for": { "in": "category" },
+          "dataReductionAlgorithm": { "top": { "count": 30000 } }
         }
       }
     }
-  }],
+  ],
   "objects": {
     "general": {
       "displayName": "General",
       "properties": {
+        "filter": { "type": { "filter": true } },
         "visualType": {
           "displayName": "Visual type",
           "type": { "enumeration": [
@@ -47,7 +59,8 @@
             { "displayName": "Line and column", "value": "combo" },
             { "displayName": "Ribbon chart", "value": "ribbon" },
             { "displayName": "Table", "value": "table" },
-            { "displayName": "Matrix", "value": "matrix" }
+            { "displayName": "Matrix", "value": "matrix" },
+            { "displayName": "Slicer", "value": "slicer" }
           ] }
         }
       }

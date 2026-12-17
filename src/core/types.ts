@@ -25,7 +25,8 @@ export type VisualType =
   | "combo"
   | "ribbon"
   | "table"
-  | "matrix";
+  | "matrix"
+  | "slicer";
 
 export interface DataPoint {
   category: string;

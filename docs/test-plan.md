@@ -12,6 +12,7 @@
 - Gauge range clamping
 - Ribbon rank ordering by category
 - Table/matrix response to missing cells and reduced viewport
+- Slicer filter target, multi-selection values, and restored filter state
 - Animation configuration and stagger
 - Stable element identity during updates
 - Catalog and matrix existence

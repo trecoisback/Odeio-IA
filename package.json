@@ -12,7 +12,8 @@
     "matrix": "pwsh -NoProfile -File scripts/generate-matrix.ps1"
   },
   "dependencies": {
-    "powerbi-visuals-api": "^5.11.0"
+    "powerbi-visuals-api": "^5.11.0",
+    "powerbi-models": "^2.2.0"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.20.0",

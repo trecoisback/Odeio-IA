@@ -1,5 +1,13 @@
 import powerbi from "powerbi-visuals-api";
+import { IFilterColumnTarget } from "powerbi-models";
 import { mapCategorical } from "./core/dataModel";
+import {
+  createSlicerFilter,
+  getSlicerItems,
+  getSlicerSelection,
+  getSlicerTarget,
+  SlicerItem
+} from "./core/slicer";
 import { readSettings } from "./core/settings";
 import { DataPoint, VisualSettings } from "./core/types";
 import { BarAndColumnVisual } from "./visuals/BarAndColumnVisual";
@@ -11,15 +19,23 @@ import { SummaryVisual } from "./visuals/SummaryVisual";
 import { ComboVisual } from "./visuals/ComboVisual";
 import { RibbonVisual } from "./visuals/RibbonVisual";
 import { TableMatrixVisual } from "./visuals/TableMatrixVisual";
+import { SlicerVisual } from "./visuals/SlicerVisual";
 
 export class Visual implements powerbi.extensibility.visual.IVisual {
   private readonly host: powerbi.extensibility.visual.IVisualHost;
   private readonly selectionManager: powerbi.extensibility.ISelectionManager;
   private readonly root: HTMLElement;
   private readonly svg: SVGSVGElement;
+  private readonly slicerVisual = new SlicerVisual();
   private settings: VisualSettings;
   private points: DataPoint[] = [];
+  private slicerItems: SlicerItem[] = [];
+  private slicerSelected = new Set<string>();
+  private slicerTarget?: IFilterColumnTarget;
+  private slicerWidth = 1;
+  private slicerHeight = 1;
   private readonly selectionHandler: (event: MouseEvent) => void;
+  private readonly keyboardHandler: (event: KeyboardEvent) => void;
 
   constructor(options?: powerbi.extensibility.visual.VisualConstructorOptions) {
     if (!options) {
@@ -33,22 +49,56 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
     this.svg.setAttribute("role", "img");
     this.svg.setAttribute("aria-label", "Native Power BI visual");
     this.selectionHandler = (event: MouseEvent) => {
-      const target = event.target as SVGElement;
+      if (!(event.target instanceof Element)) return;
+      const target = event.target;
+      if (this.settings.visualType === "slicer") {
+        this.handleSlicerControl(target);
+        return;
+      }
+
       const rawIndex = target.getAttribute("data-index");
       if (rawIndex === null) return;
       const point = this.points[Number(rawIndex)];
       if (!point?.identity) return;
       void this.selectionManager.select(point.identity, event.ctrlKey || event.metaKey);
     };
+    this.keyboardHandler = (event: KeyboardEvent) => {
+      if ((event.key !== "Enter" && event.key !== " ") || this.settings.visualType !== "slicer") return;
+      if (!(event.target instanceof Element)) return;
+      if (this.handleSlicerControl(event.target)) event.preventDefault();
+    };
     this.svg.addEventListener("click", this.selectionHandler);
+    this.svg.addEventListener("keydown", this.keyboardHandler);
     this.root.replaceChildren(this.svg);
   }
 
   public update(options: powerbi.extensibility.visual.VisualUpdateOptions): void {
     this.settings = readSettings(options.dataViews?.[0]);
-    this.points = mapCategorical(options.dataViews?.[0], this.host);
     const width = Math.max(options.viewport.width, 1);
     const height = Math.max(options.viewport.height - (this.settings.title.show ? 36 : 0), 1);
+    if (this.settings.visualType === "slicer") {
+      const category = options.dataViews?.[0]?.categorical?.categories?.[0];
+      const slicerHeight = Math.max(options.viewport.height, 1);
+      this.points = [];
+      this.slicerItems = getSlicerItems(category?.values);
+      this.slicerTarget = getSlicerTarget(category?.source);
+      this.slicerSelected = getSlicerSelection(options.jsonFilters, this.slicerTarget);
+      this.slicerWidth = width;
+      this.slicerHeight = slicerHeight;
+      this.svg.setAttribute("role", "group");
+      this.svg.setAttribute("aria-label", "Category slicer");
+      this.svg.setAttribute("viewBox", `0 0 ${width} ${slicerHeight}`);
+      this.svg.setAttribute("width", String(width));
+      this.svg.setAttribute("height", String(slicerHeight));
+      this.renderTitle(width);
+      this.renderSlicer();
+      this.renderLegend(width, slicerHeight);
+      return;
+    }
+
+    this.points = mapCategorical(options.dataViews?.[0], this.host);
+    this.svg.setAttribute("role", "img");
+    this.svg.setAttribute("aria-label", "Native Power BI visual");
     this.svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     this.svg.setAttribute("width", String(width));
     this.svg.setAttribute("height", String(height));
@@ -94,6 +144,91 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
         return new TableMatrixVisual();
       default:
         return new BarAndColumnVisual();
+    }
+  }
+
+  private renderSlicer(): void {
+    this.slicerVisual.render(
+      this.svg,
+      this.slicerItems,
+      this.slicerSelected,
+      this.slicerWidth,
+      this.slicerHeight,
+      Boolean(this.slicerTarget),
+      this.settings.title.show ? 42 : 10
+    );
+  }
+
+  private handleSlicerControl(target: Element): boolean {
+    const pageControl = target.closest("[data-slicer-page]");
+    if (pageControl) {
+      if (pageControl.getAttribute("aria-disabled") !== "true") {
+        this.slicerVisual.movePage(Number(pageControl.getAttribute("data-slicer-page")));
+        this.renderSlicer();
+      }
+      return true;
+    }
+    if (target.closest("[data-slicer-clear]")) {
+      this.clearSlicerSelection();
+      return true;
+    }
+    const rawIndex = target.closest("[data-slicer-index]")?.getAttribute("data-slicer-index");
+    if (rawIndex !== null && rawIndex !== undefined) {
+      this.toggleSlicerItem(Number(rawIndex));
+      return true;
+    }
+    return false;
+  }
+
+  private toggleSlicerItem(index: number): void {
+    const item = this.slicerItems[index];
+    if (!item || !this.slicerTarget) return;
+    const previousValues = this.getSelectedSlicerValues(this.slicerSelected);
+    const nextSelected = new Set(this.slicerSelected);
+    if (nextSelected.has(item.key)) {
+      nextSelected.delete(item.key);
+    } else {
+      nextSelected.add(item.key);
+    }
+    this.slicerSelected = nextSelected;
+    this.applySlicerSelection(nextSelected, previousValues);
+    this.renderSlicer();
+  }
+
+  private clearSlicerSelection(): void {
+    if (!this.slicerTarget || !this.slicerSelected.size) return;
+    const previousValues = this.getSelectedSlicerValues(this.slicerSelected);
+    this.slicerSelected = new Set();
+    this.applySlicerSelection(this.slicerSelected, previousValues);
+    this.renderSlicer();
+  }
+
+  private getSelectedSlicerValues(selected: Set<string>): (string | number | boolean)[] {
+    return this.slicerItems
+      .filter(item => selected.has(item.key))
+      .map(item => item.value);
+  }
+
+  private applySlicerSelection(
+    selected: Set<string>,
+    previousValues: (string | number | boolean)[]
+  ): void {
+    if (!this.slicerTarget) return;
+    const values = this.getSelectedSlicerValues(selected);
+    if (values.length) {
+      this.host.applyJsonFilter(
+        createSlicerFilter(this.slicerTarget, values),
+        "general",
+        "filter",
+        powerbi.FilterAction.merge
+      );
+    } else if (previousValues.length) {
+      this.host.applyJsonFilter(
+        createSlicerFilter(this.slicerTarget, previousValues),
+        "general",
+        "filter",
+        powerbi.FilterAction.remove
+      );
     }
   }
 

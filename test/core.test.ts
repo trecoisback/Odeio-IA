@@ -5,6 +5,12 @@ import { buildStackedValues } from "../src/core/stackedData";
 import { layoutTreemap } from "../src/core/treemapLayout";
 import { clampGaugeValue, layoutFunnel, layoutWaterfall } from "../src/core/otherLayouts";
 import { layoutRibbon } from "../src/core/ribbonLayout";
+import {
+  createSlicerFilter,
+  getSlicerItems,
+  getSlicerSelection,
+  getSlicerTarget
+} from "../src/core/slicer";
 
 describe("shared visual primitives", () => {
   it("uses a distinct easing for expand and sequential animation", () => {
@@ -121,5 +127,30 @@ describe("shared visual primitives", () => {
     const layout = layoutRibbon(points, ["A", "B"], ["North", "South"], 10, 40);
     expect(layout.find(item => item.category === "A" && item.series === "North")?.rank).toBe(0);
     expect(layout.find(item => item.category === "B" && item.series === "South")?.rank).toBe(0);
+  });
+
+  it("builds a basic slicer filter for the category column and restores selected values", () => {
+    const target = getSlicerTarget({
+      queryName: "Sales.Region",
+      displayName: "Region"
+    });
+    expect(target).toEqual({ table: "Sales", column: "Region" });
+    if (!target) throw new Error("Expected a valid slicer filter target.");
+
+    const filter = createSlicerFilter(target, ["East", "West"]);
+    expect(filter.operator).toBe("In");
+    expect(filter.values).toEqual(["East", "West"]);
+    expect([...getSlicerSelection([filter], target)]).toEqual([
+      JSON.stringify(["string", "East"]),
+      JSON.stringify(["string", "West"])
+    ]);
+    expect(getSlicerSelection([filter], { table: "Sales", column: "Country" })).toEqual(new Set());
+    expect(() => createSlicerFilter(target, [])).toThrow("requires at least one selected value");
+  });
+
+  it("creates distinct slicer entries for values with different types", () => {
+    const items = getSlicerItems([1, "1", false, null]);
+    expect(items.map(item => item.label)).toEqual(["1", "1", "false"]);
+    expect(new Set(items.map(item => item.key)).size).toBe(3);
   });
 });

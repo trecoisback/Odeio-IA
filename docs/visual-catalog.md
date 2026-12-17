@@ -37,7 +37,7 @@ tested in Power BI Desktop.
 | KPI | Other | Partial (untested) | SummaryVisual; value tiles, target/trend roles pending |
 | Table | Table | Partial (untested) | TableMatrixVisual; category/series/value; virtualization pending |
 | Matrix | Table | Partial (untested) | TableMatrixVisual; category by series; hierarchy/totals pending |
-| Slicer | Filter | Pending | dedicated filter state |
+| Slicer | Filter | Implemented (untested) | Category values; multi-select, clear, paging and BasicFilter API |
 | Key influencers | AI | Host-only | proprietary analysis service/API |
 | Decomposition tree | AI | Host-only | proprietary analysis and host behavior |
 | Smart narrative | AI | Host-only | proprietary narrative service |
