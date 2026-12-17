@@ -9,7 +9,8 @@ export function getValue<T>(
 ): T {
   const value = objects?.[group]?.[property];
   if (typeof value === "object" && value !== null && "solid" in value) {
-    return (value as powerbi.Fill).solid.color as T;
+    const fill = value as { solid?: { color?: T } };
+    if (fill.solid?.color !== undefined) return fill.solid.color;
   }
   return (value as T) ?? fallback;
 }

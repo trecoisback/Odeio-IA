@@ -5,7 +5,9 @@
 - Data mapping for categories, series and highlights
 - Empty and malformed data
 - Solid and gradient paint generation
+- Positive and negative 100% stacked data normalization
 - Animation configuration and stagger
+- Stable element identity during updates
 - Catalog and matrix existence
 
 ## Power BI Desktop
@@ -24,6 +26,7 @@ Run each visual in the reference Desktop build and record:
 - Sorting
 - Filter state updates
 - Entry, exit and update animations
+- Positive, negative and mixed-sign stacked data
 - Responsive resizing
 - Object persistence
 - Performance and frame time

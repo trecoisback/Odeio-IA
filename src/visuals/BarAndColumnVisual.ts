@@ -1,5 +1,6 @@
 import { appendGradient } from "../core/gradient";
 import { transitionStyle } from "../core/animation";
+import { buildStackedValues } from "../core/stackedData";
 import { DataPoint, VisualSettings } from "../core/types";
 import { SvgVisual } from "./SvgVisual";
 
@@ -12,64 +13,100 @@ export class BarAndColumnVisual extends SvgVisual {
     height: number
   ): void {
     if (!points.length) return;
-    const ns = "http://www.w3.org/2000/svg";
     const categories = [...new Set(points.map(point => point.category))];
     const series = [...new Set(points.map(point => point.series))];
-    const isBar = settings.visualType === "clusteredBar" || settings.visualType === "stackedBar";
-    const isStacked = settings.visualType === "stackedBar" || settings.visualType === "stackedColumn";
-    const max = isStacked
-      ? Math.max(...categories.map(category =>
-          series.reduce((sum, name) => sum + (points.find(p => p.category === category && p.series === name)?.value ?? 0), 0)))
-      : Math.max(...points.map(point => point.value), 1);
+    const isBar = settings.visualType === "clusteredBar"
+      || settings.visualType === "stackedBar"
+      || settings.visualType === "stackedBar100";
+    const isStacked = settings.visualType === "stackedBar"
+      || settings.visualType === "stackedColumn"
+      || settings.visualType === "stackedBar100"
+      || settings.visualType === "stackedColumn100";
+    const isHundredPercent = settings.visualType === "stackedBar100"
+      || settings.visualType === "stackedColumn100";
+    const stackedValues = buildStackedValues(points, categories, series, isHundredPercent);
+    const categoryExtents = new Map(categories.map(category => {
+      const values = [...(stackedValues.get(category)?.values() ?? [])];
+      return [
+        category,
+        {
+          positive: values.reduce((sum, value) => sum + Math.max(value, 0), 0),
+          negative: values.reduce((sum, value) => sum + Math.abs(Math.min(value, 0)), 0)
+        }
+      ] as const;
+    }));
+    const maxPositive = Math.max(...[...categoryExtents.values()].map(extent => extent.positive), 0);
+    const maxNegative = Math.max(...[...categoryExtents.values()].map(extent => extent.negative), 0);
+    const max = isHundredPercent
+      ? Math.max(maxPositive, 1)
+      : Math.max(maxPositive, ...points.map(point => Math.max(point.value, 0)), 1);
+    const min = isHundredPercent
+      ? -Math.min(maxNegative, 1)
+      : Math.min(-maxNegative, ...points.map(point => Math.min(point.value, 0)), 0);
     const margin = { top: 24, right: 16, bottom: 36, left: 48 };
     const plotWidth = Math.max(1, width - margin.left - margin.right);
     const plotHeight = Math.max(1, height - margin.top - margin.bottom);
+    const domain = max - min || 1;
     const categoryCount = categories.length;
     const categorySize = (isBar ? plotHeight : plotWidth) / Math.max(categoryCount, 1);
 
     categories.forEach((category, categoryIndex) => {
-      const bars = points.filter(point => point.category === category);
-      let stack = 0;
-      bars.forEach((point, seriesIndex) => {
+      let positiveStack = 0;
+      let negativeStack = 0;
+      series.forEach((seriesName, seriesIndex) => {
+        const point = points.find(candidate =>
+          candidate.category === category && candidate.series === seriesName
+        );
+        if (!point) return;
+        const value = stackedValues.get(category)?.get(seriesName) ?? point.value;
+        const stacked = isStacked || isHundredPercent;
+        const start = !stacked ? 0 : value >= 0 ? positiveStack : negativeStack;
+        const segmentStart = value >= 0 ? start : start + value;
+        const segmentEnd = value >= 0 ? start + value : start;
         const groupThickness = isBar ? categorySize : categorySize;
         const thickness = isStacked
           ? groupThickness * 0.72
           : (groupThickness * 0.72) / Math.max(series.length, 1);
-        const offset = isStacked ? 0 : seriesIndex * thickness;
-        let rect: SVGRectElement;
-        rect = document.createElementNS(ns, "rect");
+        const offset = stacked ? 0 : seriesIndex * thickness;
+        const key = JSON.stringify(["bar", point.category, point.series]);
+        const rect = this.getNode<SVGRectElement>(
+          svg,
+          "rect",
+          key,
+          categoryIndex * series.length + seriesIndex
+        );
         rect.setAttribute("x", isBar
-          ? String(margin.left + stack / max * plotWidth)
+          ? String(margin.left + (segmentStart - min) / domain * plotWidth)
           : String(margin.left + categoryIndex * categorySize + offset));
         rect.setAttribute("y", isBar
           ? String(margin.top + categoryIndex * categorySize + offset)
-          : String(margin.top + plotHeight - (stack + point.value) / max * plotHeight));
+          : String(margin.top + (max - segmentEnd) / domain * plotHeight));
         rect.setAttribute("width", isBar
-          ? String(point.value / max * plotWidth)
+          ? String(Math.abs(value) / domain * plotWidth)
           : String(thickness));
         rect.setAttribute("height", isBar
           ? String(thickness)
-          : String(point.value / max * plotHeight));
+          : String(Math.abs(value) / domain * plotHeight));
         rect.setAttribute("rx", "2");
         rect.setAttribute("fill", settings.gradient.enabled
           ? appendGradient(svg, settings.gradient, categoryIndex)
           : `hsl(${210 + seriesIndex * 38} 55% 55%)`);
-        rect.setAttribute("style", transitionStyle(settings.animation, categoryIndex * series.length + seriesIndex));
         if (point.highlightedValue !== undefined) {
           rect.setAttribute("opacity", point.highlightedValue === 0 ? "0.35" : "1");
         }
         rect.setAttribute("role", "img");
         rect.setAttribute("aria-label", `${category}, ${point.series}: ${point.value}`);
         rect.setAttribute("data-index", String(points.indexOf(point)));
-        svg.appendChild(rect);
-        stack += point.value;
-        if (!isStacked) stack = 0;
+        if (stacked) {
+          if (value >= 0) positiveStack += value;
+          else negativeStack += value;
+        }
       });
     });
 
     const labelColor = settings.title.color;
     categories.forEach((category, index) => {
-      const text = document.createElementNS(ns, "text");
+      const text = this.getNode<SVGTextElement>(svg, "text", JSON.stringify(["category", category]), index);
       text.setAttribute("fill", labelColor);
       text.setAttribute("font-size", "10");
       if (isBar) {
@@ -82,7 +119,6 @@ export class BarAndColumnVisual extends SvgVisual {
         text.setAttribute("text-anchor", "middle");
       }
       text.textContent = category;
-      svg.appendChild(text);
     });
   }
 }

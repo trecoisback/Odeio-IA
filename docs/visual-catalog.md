@@ -8,14 +8,14 @@ tested in Power BI Desktop.
 |---|---|---|---|
 | Clustered column | Basic | Implemented (untested) | BarAndColumnVisual |
 | Stacked column | Basic | Implemented (untested) | BarAndColumnVisual |
-| 100% stacked column | Basic | Pending | requires normalized stacked layout |
+| 100% stacked column | Basic | Implemented (untested) | BarAndColumnVisual |
 | Clustered bar | Basic | Implemented (untested) | BarAndColumnVisual |
 | Stacked bar | Basic | Implemented (untested) | BarAndColumnVisual |
-| 100% stacked bar | Basic | Pending | requires normalized stacked layout |
+| 100% stacked bar | Basic | Implemented (untested) | BarAndColumnVisual |
 | Line | Basic | Implemented (untested) | LineAreaVisual |
-| Area | Basic | Pending | partial base in LineAreaVisual |
-| Stacked area | Basic | Pending | requires cumulative series |
-| 100% stacked area | Basic | Pending | requires cumulative normalized series |
+| Area | Basic | Implemented (untested) | LineAreaVisual |
+| Stacked area | Basic | Implemented (untested) | LineAreaVisual |
+| 100% stacked area | Basic | Implemented (untested) | LineAreaVisual |
 | Line and stacked column | Combo | Pending | separate layered scales |
 | Line and clustered column | Combo | Pending | separate layered scales |
 | Ribbon chart | Other | Pending | rank and ribbon geometry |

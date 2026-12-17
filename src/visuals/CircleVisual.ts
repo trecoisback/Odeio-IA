@@ -1,4 +1,3 @@
-import { transitionStyle } from "../core/animation";
 import { appendGradient } from "../core/gradient";
 import { DataPoint, VisualSettings } from "../core/types";
 import { SvgVisual } from "./SvgVisual";
@@ -12,21 +11,20 @@ export class CircleVisual extends SvgVisual {
     height: number
   ): void {
     if (!points.length) return;
-    const ns = "http://www.w3.org/2000/svg";
     if (settings.visualType === "scatter") {
       const max = Math.max(...points.map(point => point.value), 1);
       points.forEach((point, index) => {
-        const circle = document.createElementNS(ns, "circle");
+        const circle = this.getNode<SVGCircleElement>(
+          svg, "circle", JSON.stringify(["scatter", point.category, point.series]), index
+        );
         circle.setAttribute("cx", String(48 + (index / Math.max(points.length - 1, 1)) * (width - 64)));
         circle.setAttribute("cy", String(height - 36 - point.value / max * (height - 60)));
         circle.setAttribute("r", "7");
         circle.setAttribute("fill", settings.gradient.enabled
           ? appendGradient(svg, settings.gradient, index)
           : `hsl(${210 + index * 22} 55% 55%)`);
-        circle.setAttribute("style", transitionStyle(settings.animation, index));
         circle.setAttribute("aria-label", `${point.category}: ${point.value}`);
         circle.setAttribute("data-index", String(index));
-        svg.appendChild(circle);
       });
       return;
     }
@@ -45,7 +43,9 @@ export class CircleVisual extends SvgVisual {
       const y2 = cy + radius * Math.sin(end);
       const large = angle > Math.PI ? 1 : 0;
       const hole = settings.visualType === "donut" ? radius * 0.55 : 0;
-      const path = document.createElementNS(ns, "path");
+      const path = this.getNode<SVGPathElement>(
+        svg, "path", JSON.stringify(["slice", point.category, point.series]), index
+      );
       if (hole) {
         const x3 = cx + hole * Math.cos(end);
         const y3 = cy + hole * Math.sin(end);
@@ -58,10 +58,8 @@ export class CircleVisual extends SvgVisual {
       path.setAttribute("fill", settings.gradient.enabled
         ? appendGradient(svg, settings.gradient, index)
         : `hsl(${210 + index * 35} 55% 55%)`);
-      path.setAttribute("style", transitionStyle(settings.animation, index));
       path.setAttribute("aria-label", `${point.category}: ${point.value}`);
       path.setAttribute("data-index", String(index));
-      svg.appendChild(path);
       start = end;
     });
   }

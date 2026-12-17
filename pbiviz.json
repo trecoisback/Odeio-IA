@@ -18,5 +18,5 @@
   "style": "style/visual.less",
   "capabilities": "capabilities.json",
   "dependencies": null,
-  "stringResources": "stringResources"
+  "stringResources": []
 }

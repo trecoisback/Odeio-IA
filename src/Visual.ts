@@ -47,6 +47,7 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
     this.svg.setAttribute("height", String(height));
     this.getRenderer().render(this.svg, this.points, this.settings, width, height);
     this.renderTitle(width);
+    this.renderLegend(width, height);
   }
 
   private getRenderer(): SvgVisual {
@@ -55,9 +56,13 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
       case "clusteredColumn":
       case "stackedBar":
       case "stackedColumn":
+      case "stackedBar100":
+      case "stackedColumn100":
         return new BarAndColumnVisual();
       case "line":
       case "area":
+      case "stackedArea":
+      case "stackedArea100":
         return new LineAreaVisual();
       case "pie":
       case "donut":
@@ -72,8 +77,15 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
 
   private renderTitle(width: number): void {
     const ns = "http://www.w3.org/2000/svg";
-    if (!this.settings.title.show) return;
-    const title = document.createElementNS(ns, "text");
+    const previous = this.svg.querySelector('[data-decoration="title"]');
+    if (!this.settings.title.show) {
+      previous?.remove();
+      return;
+    }
+    const title = previous instanceof SVGTextElement
+      ? previous
+      : document.createElementNS(ns, "text");
+    title.setAttribute("data-decoration", "title");
     title.setAttribute("x", this.settings.title.alignment === "left"
       ? "8"
       : this.settings.title.alignment === "right" ? String(width - 8) : String(width / 2));
@@ -88,7 +100,67 @@ export class Visual implements powerbi.extensibility.visual.IVisual {
     title.setAttribute("font-style", this.settings.title.italic ? "italic" : "normal");
     title.setAttribute("text-decoration", this.settings.title.underline ? "underline" : "none");
     title.textContent = this.settings.title.text;
-    this.svg.appendChild(title);
+    if (!title.parentNode) this.svg.appendChild(title);
+  }
+
+  private renderLegend(width: number, height: number): void {
+    const previous = this.svg.querySelector('[data-decoration="legend"]');
+    if (!this.settings.legend.show) {
+      previous?.remove();
+      return;
+    }
+
+    const ns = "http://www.w3.org/2000/svg";
+    const group = previous instanceof SVGGElement
+      ? previous
+      : document.createElementNS(ns, "g");
+    group.setAttribute("data-decoration", "legend");
+    group.replaceChildren();
+    const usesCategories = ["pie", "donut", "treemap"].includes(this.settings.visualType);
+    const labels = [...new Set(this.points.map(point =>
+      usesCategories ? point.category : point.series
+    ))];
+    const vertical = this.settings.legend.position === "left" || this.settings.legend.position === "right";
+    const right = this.settings.legend.position === "right";
+    const bottom = this.settings.legend.position === "bottom";
+    const top = this.settings.legend.position === "top";
+    const startX = right ? Math.max(8, width - 122) : 8;
+    const startY = bottom ? Math.max(16, height - 8 - labels.length * 18) : top ? 38 : 20;
+
+    if (this.settings.legend.title) {
+      const title = document.createElementNS(ns, "text");
+      title.setAttribute("x", String(startX));
+      title.setAttribute("y", String(startY));
+      title.setAttribute("font-size", String(this.settings.legend.fontSize));
+      title.setAttribute("font-weight", "bold");
+      title.setAttribute("fill", this.settings.title.color);
+      title.textContent = this.settings.legend.title;
+      group.appendChild(title);
+    }
+
+    labels.forEach((label, index) => {
+      const row = vertical ? index : 0;
+      const column = vertical ? 0 : index;
+      const x = startX + column * 112;
+      const y = startY + row * 18 + (this.settings.legend.title ? 16 : 0);
+      const marker = document.createElementNS(ns, "rect");
+      marker.setAttribute("x", String(x));
+      marker.setAttribute("y", String(y - 9));
+      marker.setAttribute("width", "10");
+      marker.setAttribute("height", "10");
+      marker.setAttribute("fill", `hsl(${210 + index * 38} 55% 55%)`);
+      group.appendChild(marker);
+
+      const text = document.createElementNS(ns, "text");
+      text.setAttribute("x", String(x + 15));
+      text.setAttribute("y", String(y));
+      text.setAttribute("font-size", String(this.settings.legend.fontSize));
+      text.setAttribute("fill", this.settings.title.color);
+      text.textContent = label;
+      group.appendChild(text);
+    });
+
+    if (!group.parentNode) this.svg.appendChild(group);
   }
 
   public destroy(): void {

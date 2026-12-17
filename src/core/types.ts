@@ -1,10 +1,16 @@
+import powerbi from "powerbi-visuals-api";
+
 export type VisualType =
   | "clusteredBar"
   | "clusteredColumn"
   | "stackedBar"
   | "stackedColumn"
+  | "stackedBar100"
+  | "stackedColumn100"
   | "line"
   | "area"
+  | "stackedArea"
+  | "stackedArea100"
   | "pie"
   | "donut"
   | "scatter"

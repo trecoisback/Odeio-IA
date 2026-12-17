@@ -2,5 +2,5 @@
 
 Source: C:\Users\E80004465\OneDrive - CASSI\Documentos\projeto-portfolio\Odeio-IA\docs\parity-matrix.csv
 
-- Não analisado: 19
+- Não analisado: 24
 - Pendente: 37
