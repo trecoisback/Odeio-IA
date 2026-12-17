@@ -1,5 +1,4 @@
 import { appendGradient } from "../core/gradient";
-import { transitionStyle } from "../core/animation";
 import { buildStackedValues } from "../core/stackedData";
 import { DataPoint, VisualSettings } from "../core/types";
 import { SvgVisual } from "./SvgVisual";
