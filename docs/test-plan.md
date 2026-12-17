@@ -6,6 +6,7 @@
 - Empty and malformed data
 - Solid and gradient paint generation
 - Positive and negative 100% stacked data normalization
+- Treemap area conservation and zero-value handling
 - Animation configuration and stagger
 - Stable element identity during updates
 - Catalog and matrix existence

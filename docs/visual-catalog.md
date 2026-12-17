@@ -25,7 +25,7 @@ tested in Power BI Desktop.
 | Bubble | Basic | Pending | size field and legend |
 | Pie | Basic | Implemented (untested) | CircleVisual |
 | Donut | Basic | Implemented (untested) | CircleVisual |
-| Treemap | Other | Implemented (untested) | TreemapVisual |
+| Treemap | Other | Implemented (untested) | TreemapVisual; binary area partition |
 | Map | Map | Pending | geocoding/provider integration |
 | Filled map | Map | Pending | geocoding/provider integration |
 | Azure map | Map | Host-only | proprietary Microsoft/Azure service |

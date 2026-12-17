@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { easing, transitionStyle } from "../src/core/animation";
 import { getGradientId } from "../src/core/gradient";
 import { buildStackedValues } from "../src/core/stackedData";
+import { layoutTreemap } from "../src/core/treemapLayout";
 
 describe("shared visual primitives", () => {
   it("uses a distinct easing for expand and sequential animation", () => {
@@ -63,5 +64,16 @@ describe("shared visual primitives", () => {
     expect(values.get("A")?.get("Positive A")).toBe(0.75);
     expect(values.get("A")?.get("Positive B")).toBe(0.25);
     expect(values.get("A")?.get("Negative")).toBe(-1);
+  });
+
+  it("lays out non-overlapping treemap rectangles with value-proportional areas", () => {
+    const data = [{ value: 3 }, { value: 1 }, { value: 0 }];
+    const rectangles = layoutTreemap(data, 100, 50);
+    const areaForLargest = rectangles[0].width * rectangles[0].height;
+
+    expect(rectangles).toHaveLength(2);
+    expect(areaForLargest).toBeCloseTo(3750, 5);
+    expect(rectangles.reduce((sum, rect) => sum + rect.width * rect.height, 0)).toBeCloseTo(5000, 5);
+    expect(rectangles.every(rect => rect.width > 0 && rect.height > 0)).toBe(true);
   });
 });
