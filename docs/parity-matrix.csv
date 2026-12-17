@@ -1,0 +1,57 @@
+Visual,Resource original,Group,Implementation new,Resource additional,Test,Status
+All,Reference version,General,Configured by release profile,Version audit field,Desktop smoke test,Não analisado
+Title,Title text,Title,Native text setting,No,No,Não analisado
+Title,Show title,Title,Implemented setting,No,No,Não analisado
+Title,Font family,Title,Implemented setting,No,No,Não analisado
+Title,Font size,Title,Implemented setting,No,No,Não analisado
+Title,Bold,Title,Implemented setting,No,No,Não analisado
+Title,Italic,Title,Implemented setting,No,No,Não analisado
+Title,Underline,Title,Implemented setting,No,No,Não analisado
+Title,Alignment,Title,Implemented setting,No,No,Não analisado
+Title,Font color,Title,Solid fill setting,Advanced gradient option,No,Não analisado
+Title,Background color,Title,Solid fill setting,Gradient support,No,Não analisado
+Legend,Show,Legend,Implemented setting,No,No,Não analisado
+Legend,Position,Legend,Implemented setting,No,No,Não analisado
+Legend,Title text,Legend,Implemented setting,No,No,Não analisado
+Legend,Font size,Legend,Implemented setting,No,No,Não analisado
+Legend,Font family,Legend,Pending in catalog,No,No,Pendente
+Data labels,Show,Labels,Pending,No,No,Pendente
+Data labels,Value,Labels,Pending,No,No,Pendente
+Data labels,Position,Labels,Pending,No,No,Pendente
+Data labels,Display units,Labels,Pending,No,No,Pendente
+Data labels,Decimal places,Labels,Pending,No,No,Pendente
+Data labels,Font family,Labels,Pending,No,No,Pendente
+Data labels,Font size,Labels,Pending,No,No,Pendente
+Data labels,Font color,Labels,Advanced solid and gradient support,No,No,Pendente
+X axis,Show,X axis,Pending,No,No,Pendente
+X axis,Type,X axis,Pending,No,No,Pendente
+X axis,Display units,X axis,Pending,No,No,Pendente
+X axis,Position,X axis,Pending,No,No,Pendente
+X axis,Minimum,X axis,Pending,No,No,Pendente
+X axis,Maximum,X axis,Pending,No,No,Pendente
+X axis,Gridlines,X axis,Pending,No,No,Pendente
+Y axis,Show,Y axis,Pending,No,No,Pendente
+Y axis,Position,Y axis,Pending,No,No,Pendente
+Y axis,Minimum,Y axis,Pending,No,No,Pendente
+Y axis,Maximum,Y axis,Pending,No,No,Pendente
+Y axis,Log scale,Y axis,Pending,No,No,Pendente
+Y axis,Display units,Y axis,Pending,No,No,Pendente
+Y axis,Secondary axis,Y axis,Pending,No,No,Pendente
+Plot area,Background,General,Pending,Gradient support,Persist test,Pendente
+Plot area,Borders,General,Pending,Gradient support,Persist test,Pendente
+Plot area,Shadow,General,Pending,No,Persist test,Pendente
+Tooltip,Show,Tooltip,Pending,Enhanced tooltip,No,Pendente
+Tooltip,Fields,Tooltip,Pending,No,No,Pendente
+Cross filtering,Selection,Interactivity,Host selection ID,Animated selection,No,Pendente
+Cross highlighting,Highlight,Interactivity,Host highlight support,Animated highlight,No,Pendente
+Drill down,Hierarchy,Interactivity,Pending,Animated hierarchy,No,Pendente
+Zoom,Map/axis,Interactivity,Pending,No,No,Pendente
+Pan,Map/axis,Interactivity,Pending,No,No,Pendente
+Sort,Category sort,Interactivity,Pending,Animated reorder,No,Pendente
+Animation,Duration,Animation,Implemented setting,No,No,Não analisado
+Animation,Delay,Animation,Implemented setting,No,No,Não analisado
+Animation,Stagger,Animation,Implemented setting,No,No,Não analisado
+Animation,Loop,Animation,Implemented setting,No,No,Não analisado
+Animation,Fade,Animation,Registered mode,No,No,Pendente
+Animation,Growth,Animation,Registered mode,No,No,Pendente
+Animation,Sequential,Animation,Registered mode,No,No,Pendente

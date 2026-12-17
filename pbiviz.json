@@ -1,0 +1,22 @@
+{
+  "visual": {
+    "name": "NativePowerBIVisualLibrary",
+    "displayName": "Native Power BI Visual Library",
+    "guid": "nativePowerBIVisualLibraryA8E1F70A",
+    "visualClassName": "Visual",
+    "version": "0.1.0",
+    "description": "Independent library of native Power BI-compatible visuals",
+    "supportUrl": "https://github.com/trecoisback/Odeio-IA",
+    "gitHubUrl": "https://github.com/trecoisback/Odeio-IA"
+  },
+  "apiVersion": "5.11.0",
+  "author": {
+    "name": "trecoisback",
+    "email": "noreply@example.com"
+  },
+  "externalJS": [],
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": "stringResources"
+}

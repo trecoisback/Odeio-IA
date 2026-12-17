@@ -1,0 +1,114 @@
+{
+  "dataRoles": [
+    { "displayName": "Category", "name": "category", "kind": "Grouping" },
+    { "displayName": "Series", "name": "series", "kind": "Grouping" },
+    { "displayName": "Values", "name": "values", "kind": "Measure", "requiredTypes": [{ "numeric": true }] }
+  ],
+  "dataViewMappings": [{
+    "categorical": {
+      "categories": { "for": { "in": "category" }, "dataReductionAlgorithm": { "top": { "count": 30000 } } },
+      "values": {
+        "group": {
+          "by": "series",
+          "select": [{ "for": { "in": "values" } }],
+          "dataReductionAlgorithm": { "top": { "count": 300 } }
+        }
+      }
+    }
+  }],
+  "objects": {
+    "general": {
+      "displayName": "General",
+      "properties": {
+        "visualType": {
+          "displayName": "Visual type",
+          "type": { "enumeration": [
+            { "displayName": "Clustered bar", "value": "clusteredBar" },
+            { "displayName": "Clustered column", "value": "clusteredColumn" },
+            { "displayName": "Stacked bar", "value": "stackedBar" },
+            { "displayName": "Stacked column", "value": "stackedColumn" },
+            { "displayName": "Line", "value": "line" },
+            { "displayName": "Area", "value": "area" },
+            { "displayName": "Pie", "value": "pie" },
+            { "displayName": "Donut", "value": "donut" },
+            { "displayName": "Scatter", "value": "scatter" },
+            { "displayName": "Treemap", "value": "treemap" }
+          ] }
+        }
+      }
+    },
+    "title": {
+      "displayName": "Title",
+      "properties": {
+        "show": { "displayName": "Show", "type": { "bool": true } },
+        "text": { "displayName": "Text", "type": { "text": true } },
+        "fontFamily": { "displayName": "Font family", "type": { "formatting": { "fontFamily": true } } },
+        "fontSize": { "displayName": "Text size", "type": { "formatting": { "fontSize": true } } },
+        "bold": { "displayName": "Bold", "type": { "bool": true } },
+        "italic": { "displayName": "Italic", "type": { "bool": true } },
+        "underline": { "displayName": "Underline", "type": { "bool": true } },
+        "alignment": {
+          "displayName": "Alignment",
+          "type": { "enumeration": [
+            { "displayName": "Left", "value": "left" },
+            { "displayName": "Center", "value": "center" },
+            { "displayName": "Right", "value": "right" }
+          ] }
+        },
+        "color": { "displayName": "Font color", "type": { "fill": { "solid": { "color": true } } } },
+        "background": { "displayName": "Background color", "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
+    "legend": {
+      "displayName": "Legend",
+      "properties": {
+        "show": { "displayName": "Show", "type": { "bool": true } },
+        "position": { "displayName": "Position", "type": { "enumeration": [
+          { "displayName": "Top", "value": "top" },
+          { "displayName": "Bottom", "value": "bottom" },
+          { "displayName": "Left", "value": "left" },
+          { "displayName": "Right", "value": "right" }
+        ] } },
+        "title": { "displayName": "Title", "type": { "text": true } },
+        "fontSize": { "displayName": "Text size", "type": { "formatting": { "fontSize": true } } }
+      }
+    },
+    "gradient": {
+      "displayName": "Advanced gradient",
+      "properties": {
+        "enabled": { "displayName": "Gradient", "type": { "bool": true } },
+        "kind": { "displayName": "Type", "type": { "enumeration": [
+          { "displayName": "Linear", "value": "linear" },
+          { "displayName": "Radial", "value": "radial" },
+          { "displayName": "By value", "value": "value" }
+        ] } },
+        "startColor": { "displayName": "Start color", "type": { "fill": { "solid": { "color": true } } } },
+        "endColor": { "displayName": "End color", "type": { "fill": { "solid": { "color": true } } } },
+        "angle": { "displayName": "Angle", "type": { "numeric": true } }
+      }
+    },
+    "animation": {
+      "displayName": "Animations",
+      "properties": {
+        "enabled": { "displayName": "Animate", "type": { "bool": true } },
+        "mode": { "displayName": "Mode", "type": { "enumeration": [
+          { "displayName": "Fade", "value": "fade" },
+          { "displayName": "Grow", "value": "grow" },
+          { "displayName": "Expand", "value": "expand" },
+          { "displayName": "Slide", "value": "slide" },
+          { "displayName": "Sequential", "value": "sequential" }
+        ] } },
+        "duration": { "displayName": "Duration (ms)", "type": { "numeric": true } },
+        "delay": { "displayName": "Delay (ms)", "type": { "numeric": true } },
+        "stagger": { "displayName": "Element interval (ms)", "type": { "numeric": true } },
+        "loop": { "displayName": "Loop", "type": { "bool": true } }
+      }
+    }
+  },
+  "suppressDefaultTitle": false,
+  "supportsHighlight": true,
+  "supportsKeyboardFocus": true,
+  "supportsLandingPage": true,
+  "supportsMultiVisualHighlight": true,
+  "supportsSynchronizingFilterState": true
+}
