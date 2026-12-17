@@ -108,9 +108,5 @@
       }
     }
   },
-  "suppressDefaultTitle": false,
-  "supportsSelection": true,
-  "supportsHighlight": true,
-  "supportsKeyboardFocus": true,
-  "supportsLandingPage": true
+  "privileges": []
 }
