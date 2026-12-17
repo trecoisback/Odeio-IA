@@ -6,7 +6,7 @@ describe("delivery inventory", () => {
     const catalog = readFileSync("docs/visual-catalog.md", "utf8");
     const matrix = readFileSync("docs/parity-matrix.csv", "utf8");
     expect(catalog).toContain("Clustered column");
-    expect(catalog).toContain("Narrative");
+    expect(catalog).toContain("Smart narrative");
     expect(matrix).toContain("Status");
   });
 });
